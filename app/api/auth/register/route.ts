@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { hashPassword, setSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { appUrl } from "@/lib/redirect";
 import { registerSchema } from "@/lib/validation";
 
 export async function POST(request: Request) {
@@ -11,7 +12,7 @@ export async function POST(request: Request) {
     password: form.get("password"),
     nativeLanguage: form.get("nativeLanguage")
   });
-  if (!parsed.success) return NextResponse.redirect(new URL("/register?error=1", request.url));
+  if (!parsed.success) return NextResponse.redirect(appUrl(request, "/register?error=1"));
 
   try {
     const user = await prisma.user.create({
@@ -23,8 +24,8 @@ export async function POST(request: Request) {
       }
     });
     setSession(user.id);
-    return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.redirect(appUrl(request, "/"));
   } catch {
-    return NextResponse.redirect(new URL("/register?error=1", request.url));
+    return NextResponse.redirect(appUrl(request, "/register?error=1"));
   }
 }
