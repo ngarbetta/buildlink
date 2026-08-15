@@ -94,16 +94,16 @@ function AdminEditor({ row }: { row: AdminRow }) {
           <h3 className="text-lg font-black text-work-ink">{row.title}</h3>
           <p className="text-sm font-bold text-work-steel">{status}</p>
         </div>
-        <div className="flex gap-2">
-          <Link className="tap-target inline-flex items-center gap-2 rounded border border-work-line px-3 font-bold" href={`/content/${row.id}`}>
+        <div className="grid w-full grid-cols-1 gap-2 sm:w-auto sm:grid-cols-3">
+          <Link className="tap-target inline-flex items-center justify-center gap-2 rounded border border-work-line px-3 font-bold" href={`/content/${row.id}`}>
             <Eye size={18} />
             Preview
           </Link>
-          <button className="tap-target inline-flex items-center gap-2 rounded bg-work-green px-3 font-bold text-white" onClick={save} type="button">
+          <button className="tap-target inline-flex items-center justify-center gap-2 rounded bg-work-green px-3 font-bold text-white" onClick={save} type="button">
             <Save size={18} />
             Salva
           </button>
-          <button className="tap-target inline-flex items-center gap-2 rounded bg-work-red px-3 font-bold text-white" onClick={archive} type="button">
+          <button className="tap-target inline-flex items-center justify-center gap-2 rounded bg-work-red px-3 font-bold text-white" onClick={archive} type="button">
             <Archive size={18} />
             Archivia
           </button>

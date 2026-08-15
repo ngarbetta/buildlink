@@ -10,7 +10,7 @@ export function SearchBar({ initialQuery = "" }: { initialQuery?: string }) {
 
   return (
     <form
-      className="flex gap-2"
+      className="flex flex-col gap-2 sm:flex-row"
       onSubmit={(event) => {
         event.preventDefault();
         router.push(`/search?q=${encodeURIComponent(query.trim())}`);
@@ -26,7 +26,7 @@ export function SearchBar({ initialQuery = "" }: { initialQuery?: string }) {
           value={query}
         />
       </label>
-      <button className="tap-target rounded bg-work-amber px-4 font-black text-work-ink" type="submit">
+      <button className="tap-target w-full rounded bg-work-amber px-4 font-black text-work-ink sm:w-auto" type="submit">
         Cerca
       </button>
     </form>

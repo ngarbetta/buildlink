@@ -35,7 +35,7 @@ export default async function ContentDetailPage({ params }: { params: { id: stri
 
         <section className="rounded border border-work-line bg-white p-5 shadow-panel">
           <p className="text-sm font-black uppercase text-work-green">{item.type}</p>
-          <h1 className="mt-1 text-4xl font-black tracking-tight text-work-ink">{it.title}</h1>
+          <h1 className="mt-1 break-words text-3xl font-black tracking-tight text-work-ink sm:text-4xl">{it.title}</h1>
           {item.pronunciation ? <p className="mt-2 font-bold text-work-steel">Pronuncia: {item.pronunciation}</p> : null}
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <AudioButton label="Ascolta parola" text={it.title} />
@@ -50,7 +50,7 @@ export default async function ContentDetailPage({ params }: { params: { id: stri
 
         <section className="rounded border border-work-line bg-white p-5 shadow-panel">
           <h2 className="text-sm font-black uppercase text-work-green">Frase utile in cantiere</h2>
-          <p className="mt-3 text-2xl font-black leading-9 text-work-ink">{it.exampleSentence}</p>
+          <p className="mt-3 break-words text-xl font-black leading-8 text-work-ink sm:text-2xl sm:leading-9">{it.exampleSentence}</p>
           <p className="mt-3 text-work-steel">{en.exampleSentence}</p>
           <p className="mt-2 text-work-steel" dir="rtl">{ar.exampleSentence}</p>
         </section>

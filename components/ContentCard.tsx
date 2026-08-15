@@ -18,7 +18,7 @@ export function ContentCard({ item }: { item: CardItem }) {
       <ContentImage media={item.media[0]} title={it?.title ?? "Contenuto"} />
       <div className="mt-3">
         <p className="text-xs font-black uppercase text-work-green">{item.type}</p>
-        <h3 className="text-xl font-black text-work-ink">{it?.title}</h3>
+        <h3 className="break-words text-xl font-black text-work-ink">{it?.title}</h3>
         <p className="text-sm text-work-steel">{en?.title}</p>
       </div>
     </Link>

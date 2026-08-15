@@ -6,16 +6,33 @@
   color-scheme: light;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+html,
 body {
   background: #f5f7f9;
   color: #17212b;
+  overflow-x: hidden;
 }
 
 button,
+a,
 input,
 select,
 textarea {
   font: inherit;
+  min-width: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+textarea {
+  resize: vertical;
 }
 
 .tap-target {
