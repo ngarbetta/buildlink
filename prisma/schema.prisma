@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String                @id @default(cuid())
+  name           String
+  email          String                @unique
+  passwordHash   String
+  nativeLanguage String
+  role           String                @default("USER")
+  createdAt      DateTime              @default(now())
+  progress       UserContentProgress[]
+}
+
+model Category {
+  id        String        @id @default(cuid())
+  name      String
+  slug      String        @unique
+  parentId  String?
+  parent    Category?     @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children  Category[]    @relation("CategoryTree")
+  content   ContentItem[]
+  createdAt DateTime      @default(now())
+}
+
+model ContentItem {
+  id             String                @id @default(cuid())
+  type           String
+  level          String
+  status         String                @default("DRAFT")
+  pronunciation  String?
+  safetyNote     String?
+  categoryId     String?
+  category       Category?             @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  translations   ContentTranslation[]
+  media          Media[]
+  professions    ContentProfession[]
+  tags           ContentTag[]
+  relatedFrom    ContentRelation[]     @relation("RelatedFrom")
+  relatedTo      ContentRelation[]     @relation("RelatedTo")
+  userProgress   UserContentProgress[]
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+}
+
+model ContentTranslation {
+  id              String      @id @default(cuid())
+  contentId       String
+  content         ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  language        String
+  title           String
+  description     String
+  exampleSentence String
+
+  @@unique([contentId, language])
+  @@index([language, title])
+}
+
+model Media {
+  id               String      @id @default(cuid())
+  contentId        String
+  content          ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  type             String
+  source           String
+  url              String
+  externalUrl      String?
+  license          String?
+  attribution      String?
+  generationPrompt String?
+  createdAt        DateTime    @default(now())
+}
+
+model Profession {
+  id        String              @id @default(cuid())
+  name      String              @unique
+  slug      String              @unique
+  content   ContentProfession[]
+  createdAt DateTime            @default(now())
+}
+
+model ContentProfession {
+  contentId    String
+  professionId String
+  content      ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  profession   Profession  @relation(fields: [professionId], references: [id], onDelete: Cascade)
+
+  @@id([contentId, professionId])
+}
+
+model Tag {
+  id        String       @id @default(cuid())
+  name      String       @unique
+  slug      String       @unique
+  content   ContentTag[]
+  createdAt DateTime     @default(now())
+}
+
+model ContentTag {
+  contentId String
+  tagId     String
+  content   ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  tag       Tag         @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([contentId, tagId])
+}
+
+model ContentRelation {
+  fromContentId String
+  toContentId   String
+  fromContent   ContentItem @relation("RelatedFrom", fields: [fromContentId], references: [id], onDelete: Cascade)
+  toContent     ContentItem @relation("RelatedTo", fields: [toContentId], references: [id], onDelete: Cascade)
+
+  @@id([fromContentId, toContentId])
+}
+
+model UserContentProgress {
+  userId       String
+  contentId    String
+  status       String   @default("NEW")
+  isFavourite  Boolean        @default(false)
+  viewCount    Int            @default(0)
+  lastViewedAt DateTime?
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content      ContentItem    @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@id([userId, contentId])
+}

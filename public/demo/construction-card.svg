@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Illustrazione cantiere">
+  <rect width="800" height="600" fill="#eef2f6"/>
+  <rect x="0" y="380" width="800" height="220" fill="#d8dee5"/>
+  <rect x="82" y="250" width="210" height="130" rx="10" fill="#f7b731"/>
+  <rect x="118" y="285" width="140" height="28" rx="5" fill="#17212b"/>
+  <circle cx="125" cy="407" r="42" fill="#17212b"/>
+  <circle cx="248" cy="407" r="42" fill="#17212b"/>
+  <path d="M405 382 505 170 606 382Z" fill="#46515d"/>
+  <path d="M480 230h50v152h-50z" fill="#f7b731"/>
+  <path d="M388 382h235v34H388z" fill="#17212b"/>
+  <rect x="88" y="456" width="625" height="34" rx="8" fill="#ffffff"/>
+  <rect x="120" y="456" width="72" height="34" fill="#d64c3f"/>
+  <rect x="262" y="456" width="72" height="34" fill="#d64c3f"/>
+  <rect x="404" y="456" width="72" height="34" fill="#d64c3f"/>
+  <rect x="546" y="456" width="72" height="34" fill="#d64c3f"/>
+  <text x="400" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="800" fill="#17212b">BuildLink</text>
+  <text x="400" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#46515d">Italiano tecnico in cantiere</text>
+</svg>
